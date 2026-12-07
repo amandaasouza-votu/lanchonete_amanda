@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanchonete</title>
+</head>
+<body>
+    <script>
+        let preCoxinha = 7;
+        let prePaoQueijo = 3.5;
+        let preSuco = 6;
+
+        function pulaLinha() {
+            document.write("<br>" + "<br>");
+        }
+        function mostra(frase) {
+            document.write(frase);
+            pulaLinha();
+        }
+        function calculaSubTotal(preco, quantidade){
+            return preco * quantidade;
+        }
+        function aplicaDesconto(valor, percentual){
+            return valor - (valor * percentual / 100);
+        }
+        function calculaTroco(valorPago, valorTotal){
+            return valorPago - valorTotal;
+        }
+        let nomeCliente = prompt("Informe seu nome: ");
+        let qtdCoxinha = parseInt(prompt(nomeCliente + ", quantas Coxinhas você quer? "));
+        let qtdPaoQueijo = parseInt(prompt(nomeCliente + ", quantos Pães de queijo você quer? "));
+        let qtdSuco = parseInt(prompt(nomeCliente + ", quantos Sucos você quer? " )); 
+
+        let subTotalCoxinha = calculaSubTotal (preCoxinha, qtdCoxinha);
+        let subTotalPaoQueijo = calculaSubTotal (prePaoQueijo, qtdPaoQueijo);
+        let subTotalSuco = calculaSubTotal (preSuco, qtdSuco);
+
+        let total = subTotalCoxinha + subTotalPaoQueijo + subTotalSuco;
+        let totalComDesconto = aplicaDesconto(total, 20);
+
+        let valorPago = parseFloat(prompt(nomeCliente + ", quanto você tem para pagar? O total deu " + totalComDesconto));
+        let troco = calculaTroco(valorPago, totalComDesconto);
+
+        mostra("Pedido de" + nomeCliente );
+        mostra ("Coxinhas: " + subTotalCoxinha);
+        mostra ("Pães de Queijo: " + subTotalPaoQueijo); 
+        mostra ("Sucos :" + subTotalSuco);
+        mostra ("Total do Pedido: " + total);
+        mostra ("Total do pedido com 20% de desconto: " + totalComDesconto);
+        mostra ("Valor pago: " + valorPago);
+        mostra ("Troco: " + troco);
+
+    </script>
+</body>
+</html>
